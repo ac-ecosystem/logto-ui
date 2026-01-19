@@ -1,6 +1,5 @@
-import LoadingLayer from '@/shared/components/LoadingLayer';
-
 import useSocialSignInListener from './use-social-sign-in-listener';
+import SendingACLoadingScreen from '@/shared/components/SendingACLoadingScreen';
 
 /**
  * Social sign-in callback page
@@ -12,7 +11,7 @@ type Props = {
 const SocialSignIn = ({ connectorId }: Props) => {
   const { loading } = useSocialSignInListener(connectorId);
 
-  return loading ? <LoadingLayer /> : null;
+  return loading ? <SendingACLoadingScreen message="Signing you in..." /> : null;
 };
 
 export default SocialSignIn;

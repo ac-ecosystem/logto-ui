@@ -7,6 +7,7 @@ import {
   type RequestErrorBody,
 } from '@logto/schemas';
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet';
 import { useSearchParams } from 'react-router-dom';
 
 import UserInteractionContext from '@/Providers/UserInteractionContextProvider/UserInteractionContext';
@@ -21,7 +22,7 @@ import useGlobalRedirectTo from '@/hooks/use-global-redirect-to';
 import useNavigateWithPreservedSearchParams from '@/hooks/use-navigate-with-preserved-search-params';
 import useSubmitInteractionErrorHandler from '@/hooks/use-submit-interaction-error-handler';
 import useTerms from '@/hooks/use-terms';
-import LoadingLayer from '@/shared/components/LoadingLayer';
+import SendingACLoadingScreen from '@/shared/components/SendingACLoadingScreen';
 
 const OneTimeToken = () => {
   const [params] = useSearchParams();
@@ -189,7 +190,6 @@ const OneTimeToken = () => {
       setIdentifierInputValue({ type: SignInIdentifier.Email, value: email });
 
       await submit(result.verificationId);
-      setIsLoading(false);
     })();
   }, [
     agreeToTermsPolicy,
@@ -202,6 +202,18 @@ const OneTimeToken = () => {
     termsValidation,
   ]);
 
-  return isLoading ? <LoadingLayer /> : null;
+  if (!isLoading) {
+    return null;
+  }
+
+  return (
+    <>
+      <Helmet>
+        <title>Signing you in...</title>
+      </Helmet>
+      <SendingACLoadingScreen message="Signing you in..." />
+    </>
+  );
 };
+
 export default OneTimeToken;

@@ -1,9 +1,9 @@
 import classNames from 'classnames';
 
 import useConnectors from '@/hooks/use-connectors';
-import { LoadingIcon } from '@/shared/components/LoadingLayer';
 
 import styles from './index.module.scss';
+import { LoadingIcon } from '@/shared/components/LoadingLayer';
 
 type Props = {
   readonly className?: string;
